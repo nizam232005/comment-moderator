@@ -3,3 +3,5 @@ scikit-learn
 joblib
 matplotlib
 google-genai
+python-dotenv
+requests

@@ -1,0 +1,230 @@
+{
+  "evaluated_on": "test",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "v1",
+  "router_config": {
+    "low": 0.05,
+    "high": 0.8,
+    "decision_threshold": 0.42,
+    "calibration_method": "isotonic"
+  },
+  "offline_full_test": {
+    "n_test": 23936,
+    "classifier_only": {
+      "precision": 0.8124428179322964,
+      "recall": 0.7296631059983566,
+      "f1": 0.7688311688311688,
+      "accuracy": 0.9553810160427807,
+      "f1_ci": [
+        0.7552990876176697,
+        0.7822601135723195
+      ],
+      "recall_ci": [
+        0.7113476120781459,
+        0.7482330035709196
+      ],
+      "n": 23936,
+      "n_toxic": 2434,
+      "routing": {
+        "auto_allow_share": 0.9087,
+        "review_share": 0.0913,
+        "allow_toxic_leak_rate": 0.0303,
+        "toxic_recall_into_review": 0.7297,
+        "review_precision": 0.8124
+      }
+    },
+    "router_no_llm": {
+      "precision": 0.41809954751131223,
+      "recall": 0.9490550534100246,
+      "f1": 0.5804749340369393,
+      "accuracy": 0.8605030080213903,
+      "f1_ci": [
+        0.5674482762022188,
+        0.5937184375937791
+      ],
+      "recall_ci": [
+        0.9402284509493318,
+        0.9573842298497711
+      ],
+      "n": 23936,
+      "n_toxic": 2434,
+      "routing": {
+        "auto_allow_share": 0.7692,
+        "review_share": 0.2308,
+        "allow_toxic_leak_rate": 0.0067,
+        "toxic_recall_into_review": 0.9491,
+        "review_precision": 0.4181
+      }
+    }
+  },
+  "llm_sample_test": {
+    "n_uncertain_evaluated": 300,
+    "n_manifest": 300,
+    "complete": true,
+    "share_escalated": 0.17425635026737968,
+    "uncertain_band_only": {
+      "n": 300,
+      "n_toxic": 90,
+      "classifier": {
+        "precision": 0.6551724137931034,
+        "recall": 0.4222222222222222,
+        "f1": 0.5135135135135135,
+        "accuracy": 0.76,
+        "f1_ci": [
+          0.41133780238997375,
+          0.603789135392909
+        ],
+        "recall_ci": [
+          0.3199896907216495,
+          0.5280898876404494
+        ],
+        "n": 300,
+        "n_toxic": 90
+      },
+      "llm": {
+        "precision": 0.5337837837837838,
+        "recall": 0.8777777777777778,
+        "f1": 0.6638655462184874,
+        "accuracy": 0.7333333333333333,
+        "f1_ci": [
+          0.5922660174368252,
+          0.7302940645859644
+        ],
+        "recall_ci": [
+          0.8099880952380953,
+          0.9382842025699167
+        ],
+        "n": 300,
+        "n_toxic": 90
+      },
+      "hybrid_v2": {
+        "precision": 0.5096774193548387,
+        "recall": 0.8777777777777778,
+        "f1": 0.6448979591836734,
+        "accuracy": 0.71,
+        "f1_ci": [
+          0.5690376569037657,
+          0.7118677966101694
+        ],
+        "recall_ci": [
+          0.8048647932131495,
+          0.9425450626959246
+        ],
+        "n": 300,
+        "n_toxic": 90
+      }
+    },
+    "stratified_ablation": {
+      "clf": {
+        "precision": 0.8421275138169284,
+        "recall": 0.6823413219317657,
+        "f1": 0.7538604759089729,
+        "accuracy": 0.9503659759358288,
+        "routing": {
+          "auto_allow_share": 0.9097,
+          "review_share": 0.0903,
+          "allow_toxic_leak_rate": 0.0389,
+          "toxic_recall_into_review": 0.6823,
+          "review_precision": 0.8421
+        },
+        "f1_ci": [
+          0.7156497957692955,
+          0.7928920765345067
+        ],
+        "recall_ci": [
+          0.632101344441053,
+          0.7360786435051996
+        ],
+        "precision_ci": [
+          0.7933034762209425,
+          0.8900748171022362
+        ]
+      },
+      "no_llm": {
+        "precision": 0.46014479638009054,
+        "recall": 0.9534936053707385,
+        "f1": 0.6207317519807601,
+        "accuracy": 0.8702080548128341,
+        "routing": {
+          "auto_allow_share": 0.7692,
+          "review_share": 0.2308,
+          "allow_toxic_leak_rate": 0.0067,
+          "toxic_recall_into_review": 0.9535,
+          "review_precision": 0.4601
+        },
+        "f1_ci": [
+          0.584698255613667,
+          0.6571985709112778
+        ],
+        "recall_ci": [
+          0.949547350218696,
+          0.9570749088995715
+        ],
+        "precision_ci": [
+          0.42239819004524887,
+          0.5004078431372548
+        ]
+      },
+      "hybrid_simple": {
+        "precision": 0.7003452830852324,
+        "recall": 0.8961344684894174,
+        "f1": 0.7862342724956373,
+        "accuracy": 0.9457191399286987,
+        "routing": {
+          "auto_allow_share": 0.8575,
+          "review_share": 0.1425,
+          "allow_toxic_leak_rate": 0.0135,
+          "toxic_recall_into_review": 0.8961,
+          "review_precision": 0.7003
+        },
+        "f1_ci": [
+          0.7502077713383235,
+          0.821200243474875
+        ],
+        "recall_ci": [
+          0.8624924917498749,
+          0.9262678488195616
+        ],
+        "precision_ci": [
+          0.6493761063240325,
+          0.7513398886532668
+        ]
+      },
+      "hybrid_v2": {
+        "precision": 0.680921055756361,
+        "recall": 0.8961344684894174,
+        "f1": 0.7738431767331769,
+        "accuracy": 0.9416531584224599,
+        "routing": {
+          "auto_allow_share": 0.8534,
+          "review_share": 0.1466,
+          "allow_toxic_leak_rate": 0.0136,
+          "toxic_recall_into_review": 0.8961,
+          "review_precision": 0.6809
+        },
+        "f1_ci": [
+          0.7364009414051726,
+          0.8097563319010381
+        ],
+        "recall_ci": [
+          0.8624924917498749,
+          0.9262678488195616
+        ],
+        "precision_ci": [
+          0.6321029956643504,
+          0.7310711563559742
+        ]
+      }
+    },
+    "v2_stage_counts_uncertain": {
+      "llm": 293,
+      "disagreement": 7
+    },
+    "hybrid_cost_per_1000": 0.02120269950423351,
+    "llm_latency": {
+      "median_s": 2.1595,
+      "p95_s": 9.7362,
+      "mean_s": 3.4674933333333335
+    }
+  }
+}

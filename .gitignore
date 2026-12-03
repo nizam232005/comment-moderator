@@ -4,3 +4,5 @@ kaggle.json
 __pycache__/
 .env
 results/v1_disagreements.csv
+client_secrets.json
+youtube_token.json
